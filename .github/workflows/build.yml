@@ -41,9 +41,15 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build \
-            -t ghcr.io/yash03sharma/${{ matrix.service }}:latest \
-            ./src/${{ matrix.service }}
+          if [ "${{ matrix.service }}" = "cartservice" ]; then
+            docker build \
+              -t ghcr.io/yash03sharma/cartservice:latest \
+              ./src/cartservice/src
+          else
+            docker build \
+              -t ghcr.io/yash03sharma/${{ matrix.service }}:latest \
+              ./src/${{ matrix.service }}
+          fi
 
       - name: Push Docker Image
         run: |
